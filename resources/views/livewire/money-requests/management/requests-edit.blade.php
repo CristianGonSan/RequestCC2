@@ -35,24 +35,24 @@
                 @if ($moneyRequest->is_transfer)
                     <div class="form-row">
                         <x-adminlte-input fgroup-class="col-md-4" name="bank" label="Banco *" placeholder="banco"
-                            wire:model="bank" maxlength="128" x-bind:disabled="!isTransfer" />
+                            wire:model="bank" maxlength="128" />
 
                         <x-form.input-wire-ignore fgroup-class="col-md-4" name="card" label="Tarjeta/CLABE *"
-                            placeholder="tarjeta" wire:model="card" x-bind:disabled="!isTransfer"
+                            placeholder="tarjeta" wire:model="card"
                             data-inputmask="'mask': '****-****-****-****[-****]', 'placeholder': '_'" />
 
                         <x-form.input-wire-ignore fgroup-class="col-md-4" name="account" label="Cuenta" placeholder="cuenta"
-                            wire:model="account" x-bind:disabled="!isTransfer"
+                            wire:model="account"
                             data-inputmask="'mask': '****-****-****-****[-****]'" />
 
                         <x-adminlte-input fgroup-class="col-md-4" name="branch" label="Sucursal" placeholder="sucursal"
-                            wire:model="branch" maxlength="128" x-bind:disabled="!isTransfer" />
+                            wire:model="branch" maxlength="128" />
 
                         <x-adminlte-input fgroup-class="col-md-4" name="reference" label="Referencia"
-                            placeholder="referencia" wire:model="reference" maxlength="128" x-bind:disabled="!isTransfer" />
+                            placeholder="referencia" wire:model="reference" maxlength="128" />
 
                         <x-adminlte-input fgroup-class="col-md-4" name="covenant" label="Convenio" placeholder="convenio"
-                            wire:model="covenant" maxlength="128" x-bind:disabled="!isTransfer" />
+                            wire:model="covenant" maxlength="128" />
                     </div>
                 @endif
             </div>

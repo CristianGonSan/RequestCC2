@@ -1,5 +1,6 @@
 @extends('adminlte::page')
 
+@section('plugins.InputMask', true)
 @section('plugins.Select2', true)
 
 @section('title_prefix', 'Nueva Solicitud |')
