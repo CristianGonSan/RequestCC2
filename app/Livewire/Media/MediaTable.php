@@ -4,6 +4,7 @@ namespace App\Livewire\Media;
 
 use App\Enums\Files\FileExtensionGroups;
 use App\Models\CustomMedia;
+use App\Support\DataBag;
 use App\Traits\Livewire\Tables\HasLivewireTableBehavior;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\View\View;
@@ -49,7 +50,10 @@ class MediaTable extends Component
 
     public function toggleOnlyMyFiles(): void
     {
-        $this->filters['onlyMyFiles'] = ! $this->filters['onlyMyFiles'];
+        $filtersBag = DataBag::make($this->filters);
+        $filtersBag->set('onlyMyFiles', ! $filtersBag->boolean('onlyMyFiles'));
+        $this->filters = $filtersBag->all();
+
         $this->resetPage();
     }
 
@@ -63,41 +67,42 @@ class MediaTable extends Component
 
     private function getQuery(): Builder
     {
-        $query = CustomMedia::query();
+        $query      = CustomMedia::query();
+        $filtersBag = DataBag::make($this->filters);
 
         $query->leftJoin('users', 'media.user_id', '=', 'users.id')
             ->select('media.*');
 
         $query->with('user:id,name');
 
-        if ($this->filters['onlyMyFiles']) {
+        if ($filtersBag->boolean('onlyMyFiles')) {
             $query->where('media.user_id', auth()->id());
         }
 
-        if (filled($this->filters['group']) && ($group = FileExtensionGroups::tryFrom($this->filters['group']))) {
+        if ($filtersBag->filled('group') && ($group = FileExtensionGroups::tryFrom($filtersBag->string('group')))) {
             $query->whereIn('media.mime_type', $group->mimes());
         }
 
         if (($term = trim($this->searchTerm)) !== '') {
-            $query->where(function ($query) use ($term): void {
+            $query->where(function ($query) use ($term, $filtersBag): void {
                 $query->where('media.file_name', 'like', "%{$term}%")
                     ->orWhere('media.name', 'like', "%{$term}%")
                     ->orWhere('media.collection_name', 'like', "%{$term}%")
                     ->orWhere('media.model_type', 'like', "%{$term}%")
                     ->orWhere('media.model_id', 'like', "%{$term}%");
 
-                if (! $this->filters['onlyMyFiles']) {
+                if (! $filtersBag->boolean('onlyMyFiles')) {
                     $query->orWhere('users.name', 'like', "%{$term}%");
                 }
             });
         }
 
-        if (filled($this->filters['dateFrom'])) {
-            $query->whereDate('media.created_at', '>=', $this->filters['dateFrom']);
+        if ($filtersBag->filled('dateFrom')) {
+            $query->whereDate('media.created_at', '>=', $filtersBag->string('dateFrom'));
         }
 
-        if (filled($this->filters['dateTo'])) {
-            $query->whereDate('media.created_at', '<=', $this->filters['dateTo']);
+        if ($filtersBag->filled('dateTo')) {
+            $query->whereDate('media.created_at', '<=', $filtersBag->string('dateTo'));
         }
 
         $this->applySorting($query);

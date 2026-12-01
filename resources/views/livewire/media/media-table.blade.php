@@ -9,7 +9,7 @@
                 /** @var App\Models\CustomMedia $item */
                 $extension = $item->extension_support;
             @endphp
-            <div class="col-xl-3 col-lg-4 col-md-6" wire:key="media-{{ $item->id }}">
+            <div class="col-xl-4 col-lg-4 col-md-6" wire:key="media-{{ $item->id }}">
                 <div class="card card-hover-shadow">
                     <div class="card-header py-2 d-flex align-items-center bg-transparent border-bottom-0">
                         <div class="d-flex align-items-center overflow-hidden">

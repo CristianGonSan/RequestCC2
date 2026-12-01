@@ -43,7 +43,7 @@
             title="{{ $filters['onlyMyFiles'] ? 'Mostrar todos los archivos' : 'Mostrar solo mis archivos' }}" />
     </div>
 
-    <div class="form-group col-md-3 col-6 mb-0 d-flex align-items-end">
+    <div class="form-group col-md-2 col-6 mb-0 d-flex align-items-end">
         <x-livewire.loading-button theme="outline-info" class="w-100 mt-2" wire:click="resetFilters"
             wire:target="resetFilters" label="Reiniciar filtros" icon="rotate-left" />
     </div>
