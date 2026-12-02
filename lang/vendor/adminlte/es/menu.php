@@ -62,10 +62,11 @@ return [
     'fulfillment'     => 'Abastecimiento',
     'customers'       => 'Clientres',
 
-    'incomes'         => 'Ingresos',
-    'money_requests'  => 'Solicitudes de Dinero',
-    'source_requests' => 'Solicitudes de Recursos',
-    'balance'         => 'Blance',
+    'incomes'           => 'Ingresos',
+    'money_requests'    => 'Solicitudes de Dinero',
+    'source_requests'   => 'Solicitudes de Recursos',
+    'material_requests' => 'Solicitudes de Materiales',
+    'balance'           => 'Blance',
 
     'section_my_requests'         => 'Mis solicitudes',
     'section_requests_management' => 'Gestión de solicitudes',

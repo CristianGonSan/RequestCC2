@@ -3,6 +3,7 @@
 use App\Http\Controllers\Balance\BalanceController;
 use App\Http\Controllers\Catalogs\CustomerController;
 use App\Http\Controllers\Exports\ExportIncomesController;
+use App\Http\Controllers\Exports\ExportMaterialRequestsController;
 use App\Http\Controllers\Exports\ExportMoneyRequestsController;
 use App\Http\Controllers\Incomes\UserIncomeController;
 use App\Http\Controllers\Lookups\CompanyLookup;
@@ -98,6 +99,9 @@ Route::middleware(['auth', 'active'])->group(function () {
     Route::resource('customers', CustomerController::class)->only(['index', 'create', 'show', 'edit'])->middleware('permission:manage_customers');
 
     Route::prefix('export')->middleware('permission:export')->name('export.')->group(function () {
+        Route::get('material-requests', [ExportMaterialRequestsController::class, 'index'])->name('material-requests.index');
+        Route::get('material-requests/download', [ExportMaterialRequestsController::class, 'export'])->name('material-requests.download');
+
         Route::get('money-requests', [ExportMoneyRequestsController::class, 'index'])->name('money-requests.index');
         Route::get('money-requests/download', [ExportMoneyRequestsController::class, 'export'])->name('money-requests.download');
 
@@ -105,11 +109,14 @@ Route::middleware(['auth', 'active'])->group(function () {
         Route::get('incomes/download', [ExportIncomesController::class, 'export'])->name('incomes.download');
 
         Route::prefix('lookups')->name('lookups.')->group(function () {
-            Route::get('cost-centers', [CostCenterLookup::class, 'select2'])
+            Route::get('cost-centers/select2', [CostCenterLookup::class, 'select2'])
                 ->name('cost-centers.select2');
 
-            Route::get('users', [UserLookup::class, 'select2'])
+            Route::get('users/select2', [UserLookup::class, 'select2'])
                 ->name('users.select2');
+
+            Route::get('customers/select2', [CustomerLookup::class, 'select2'])
+                ->name('customers.select2');
         });
     });
 

@@ -3,6 +3,7 @@
 
     $costCenter = $materialRequest->costCenter;
     $company = $costCenter->company;
+    $customer = $materialRequest->customer;
     $type = $materialRequest->type;
 @endphp
 
@@ -22,6 +23,13 @@
     </div>
 
     <hr class="my-2">
+
+    <dl class="row mb-0">
+        <dt class="col-3 text-muted mb-0">Cliente</dt>
+        <dd class="col-9 text-truncate mb-0" title="{{ $customer->name }}">
+            {{ $customer->name }}
+        </dd>
+    </dl>
 
     <dl class="row mb-0">
         <dt class="col-3 text-muted mb-0">Tipo</dt>

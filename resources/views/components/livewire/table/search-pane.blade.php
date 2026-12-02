@@ -18,7 +18,7 @@
     <div class="row">
         <div class="col-md-{{ $hasFilters ? '9' : '10' }} col-12 mb-1">
             <div class="input-group">
-                <input type="text" class="form-control" placeholder="Presiona Enter para buscar..."
+                <input id="searchTerm" type="text" class="form-control" placeholder="Presiona Enter para buscar..."
                     wire:model="{{ $modelSearch }}" wire:keydown.enter="{{ $actionSearch }}"
                     wire:loading.attr="readonly" wire:target="{{ $actionSearch }},{{ $actionClearSearch }}" @if ($autofocus) autofocus @endif>
 
@@ -37,7 +37,7 @@
         </div>
 
         <div class="col-md-2 col-{{ $hasFilters ? '6' : '12' }} mb-1">
-            <select class="custom-select border-secondary" wire:model="{{ $modelPerPage }}"
+            <select id="perPage" class="custom-select border-secondary" wire:model="{{ $modelPerPage }}"
                 wire:change="{{ $actionSearch }}">
                 <option value="12">12 registros</option>
                 <option value="24">24 registros</option>

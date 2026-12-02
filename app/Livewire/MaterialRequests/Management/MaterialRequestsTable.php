@@ -3,6 +3,7 @@
 namespace App\Livewire\MaterialRequests\Management;
 
 use App\Enums\Requests\MaterialRequestStatus;
+use App\Exports\Excel\MaterialRequestsExport;
 use App\Models\Catalogs\Type;
 use App\Models\MaterialRequests\MaterialRequest;
 use App\Support\DataBag;
@@ -12,6 +13,8 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
 use Livewire\Attributes\Session;
 use Livewire\Component;
+use Maatwebsite\Excel\Facades\Excel;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 class MaterialRequestsTable extends Component
 {
@@ -36,8 +39,8 @@ class MaterialRequestsTable extends Component
     public array $filters = [
         'type'          => null,
         'status'        => null,
-        'minTotalSpent' => null,
-        'maxTotalSpent' => null,
+        'minTotal'      => null,
+        'maxTotal'      => null,
         'minDate'       => null,
         'maxDate'       => null,
         'onlyFavorites' => false,
@@ -61,6 +64,19 @@ class MaterialRequestsTable extends Component
         return MaterialRequest::class;
     }
 
+    public function export(): ?BinaryFileResponse
+    {
+        $query = $this->getQuery()->forPage($this->page, $this->perPage);
+
+        if (! $query->exists()) {
+            $this->toastWarning('No hay nada para exportar');
+
+            return null;
+        }
+
+        return Excel::download(new MaterialRequestsExport($query), 'Solicitudes-de-materiales.xlsx');
+    }
+
     private function getQuery(): Builder
     {
         $query      = MaterialRequest::query();
@@ -70,6 +86,7 @@ class MaterialRequestsTable extends Component
             'user:id,name',
             'costCenter:id,name,description,company_id',
             'costCenter.company:id,name',
+            'customer:id,name',
             'type:id,name',
         ])
             ->withCount('items')
@@ -79,6 +96,7 @@ class MaterialRequestsTable extends Component
         $query->join('users', 'material_requests.user_id', '=', 'users.id')
             ->join('cost_centers', 'material_requests.cost_center_id', '=', 'cost_centers.id')
             ->join('companies', 'cost_centers.company_id', '=', 'companies.id')
+            ->join('customers', 'material_requests.customer_id', '=', 'customers.id')
             ->join('types', 'material_requests.type_id', '=', 'types.id')
             ->select('material_requests.*');
 
@@ -91,11 +109,11 @@ class MaterialRequestsTable extends Component
             ->when($filtersBag->filled('status'),
                 fn () => $query->where('material_requests.status', $filtersBag->string('status'))
             )
-            ->when($filtersBag->filled('minTotalSpent'),
-                fn () => $query->where('material_requests.total', '>=', $filtersBag->float('minTotalSpent'))
+            ->when($filtersBag->filled('minTotal'),
+                fn () => $query->where('material_requests.total', '>=', $filtersBag->float('minTotal'))
             )
-            ->when($filtersBag->filled('maxTotalSpent'),
-                fn () => $query->where('material_requests.total', '<=', $filtersBag->float('maxTotalSpent'))
+            ->when($filtersBag->filled('maxTotal'),
+                fn () => $query->where('material_requests.total', '<=', $filtersBag->float('maxTotal'))
             )
             ->when($filtersBag->filled('minDate'),
                 fn () => $query->where('material_requests.created_at', '>=', $filtersBag->string('minDate'))
@@ -113,6 +131,7 @@ class MaterialRequestsTable extends Component
                         'users.name',
                         'cost_centers.name',
                         'companies.name',
+                        'customers.name',
                         'cost_centers.description',
                         'types.name',
                         'material_requests.notes',
@@ -135,7 +154,7 @@ class MaterialRequestsTable extends Component
             'created_at'  => 'material_requests.created_at',
             'id'          => 'material_requests.id',
             'cost_center' => 'cost_centers.name',
-            'total_spent' => 'material_requests.total',
+            'total'       => 'material_requests.total',
             'type'        => 'types.name',
         ];
 

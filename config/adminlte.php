@@ -413,6 +413,12 @@ return [
                     'can'   => 'export',
                 ],
                 [
+                    'text'  => 'material_requests',
+                    'icon'  => 'fas fa-fw fa-boxes-packing',
+                    'route' => 'export.material-requests.index',
+                    'can'   => 'export',
+                ],
+                [
                     'text'  => 'incomes',
                     'icon'  => 'fas fa-fw fa-money-bill-trend-up',
                     'route' => 'export.incomes.index',
