@@ -28,8 +28,18 @@
 
         <h2 class="h5">Materiales solicitados</h2>
 
-        <div x-on:keydown.enter.prevent>
+        <div x-on:keydown.enter.prevent class="position-relative">
             @include('partials.livewire.material-requests.create.items-card')
+
+            <div class="position-absolute align-items-center justify-content-center"
+                style="top: 0; right: 0; bottom: 0; left: 0; z-index: 10; background: rgba(255, 255, 255, 0.7);"
+                role="status" aria-live="polite" wire:loading.flex
+                wire:target="items,charge_type,addItem,removeItem">
+                <span class="text-muted">
+                    <i class="fas fa-circle-notch fa-spin mr-1" aria-hidden="true"></i>
+                    Recalculando...
+                </span>
+            </div>
         </div>
 
         <div class="mb-3">

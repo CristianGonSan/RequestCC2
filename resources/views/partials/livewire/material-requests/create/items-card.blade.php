@@ -35,7 +35,7 @@
                             <label class="text-muted mb-0" for="item-quantity-{{ $key }}">Cantidad *</label>
                             <input id="item-quantity-{{ $key }}" type="number" class="form-control "
                                 name="items.{{ $key }}.quantity_requested" placeholder="0" step="0.001" min="0.001"
-                                max="999999999.999" wire:model.live.debounce.300ms="items.{{ $key }}.quantity_requested"
+                                max="999999999.999" wire:model.live.debounce.400ms="items.{{ $key }}.quantity_requested"
                                 required>
                         </div>
                         <div class="form-group col-md-2 mb-2">
@@ -51,7 +51,7 @@
                             <label class="text-muted mb-0" for="item-cost-{{ $key }}">Costo unitario *</label>
                             <input id="item-cost-{{ $key }}" type="number" class="form-control "
                                 name="items.{{ $key }}.unit_cost" placeholder="0.00" step="0.01" min="0"
-                                max="999999999999.99" wire:model.live.debounce.300ms="items.{{ $key }}.unit_cost" required>
+                                max="999999999999.99" wire:model.live.debounce.400ms="items.{{ $key }}.unit_cost" required>
                         </div>
                         <div class="form-group col-md-4 mb-2">
                             <label class="text-muted mb-0" for="item-total-{{ $key }}">Total del material</label>
