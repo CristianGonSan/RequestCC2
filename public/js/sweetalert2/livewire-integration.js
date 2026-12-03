@@ -67,7 +67,21 @@ document.addEventListener('livewire:init', () => {
     });
 
     Livewire.on('SwalFire', (data) => {
-        Swal.fire(data.config);
+        const config = data.config;
+        const didOpen = config.didOpen;
+
+        Swal.fire({
+            ...config,
+            didOpen(popup) {
+                if (config.toast) {
+                    popup.addEventListener('click', () => Swal.close());
+                }
+
+                if (didOpen) {
+                    didOpen.call(this, popup);
+                }
+            }
+        });
     });
 });
 
