@@ -33,7 +33,7 @@
                 wire:target="items,charge_type,addItem,removeItem">
                 <span class="text-muted">
                     <i class="fas fa-circle-notch fa-spin mr-1" aria-hidden="true"></i>
-                    Recalculando...
+                    Procesando...
                 </span>
             </div>
         </div>
